@@ -5,7 +5,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { findSecrets } from './secrets/find';
 
-const SKIP = new Set(['bun.lock']);
+const SKIP = new Set(['package-lock.json']);
 
 function walk(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {

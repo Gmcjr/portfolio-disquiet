@@ -1,4 +1,4 @@
 dist/
 .astro/
-bun.lock
+package-lock.json
 docs/notes/experience-raw-note.md

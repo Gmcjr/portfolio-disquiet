@@ -7,4 +7,9 @@ const envSchema = z.object({
   SITE_URL: z.string().min(1),
 });
 
-export const env = envSchema.parse(process.env);
+export type Env = z.infer<typeof envSchema>;
+
+export function getEnv(): Env | null {
+  const parsed = envSchema.safeParse(process.env);
+  return parsed.success ? parsed.data : null;
+}

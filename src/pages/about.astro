@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { PERSON_NAME, PERSON_ROLE } from '../config/site';
+
+export const prerender = true;
 ---
 
 <BaseLayout title="About" description={`About ${PERSON_NAME}: ${PERSON_ROLE}.`}>

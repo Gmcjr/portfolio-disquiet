@@ -1,11 +1,11 @@
 // Checks the built site in dist/ against the budgets in docs/ARCHITECTURE.md §8.
 // This file only reads dist/ and prints; the rules are in bundle-size/analyze.ts.
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { analyze, type BuiltFile, type Page } from './bundle-size/analyze';
 
-const DIST = 'dist';
+const DIST = existsSync('dist/client') ? 'dist/client' : 'dist';
 
 function walk(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {

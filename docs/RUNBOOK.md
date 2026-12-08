@@ -5,11 +5,11 @@ Operational reference: deploying, verifying, and recovering. Not a design docume
 
 ## Environments
 
-| Env        | Trigger                                                                 | Notes                                                                                       |
-| ---------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Local      | `bun run dev` (site only) or `vercel dev` (site + function, one origin) | `vercel dev` is required to exercise the contact form — same-origin `Origin` check needs it |
-| Preview    | any pull request                                                        | needs its own env vars, see below — without them the form 500s                              |
-| Production | push to `main`                                                          | Vercel git integration, no separate deploy step                                             |
+| Env        | Trigger                                                     | Notes                                                                      |
+| ---------- | ----------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Local      | `npm run dev` (site + `/api/contact` route) or `vercel dev` | `npm run dev` serves both the Astro pages and `/api/contact` on one origin |
+| Preview    | any pull request                                            | needs its own env vars, see below — without them the form 500s             |
+| Production | push to `main`                                              | Vercel git integration, no separate deploy step                            |
 
 ## Environment variables
 

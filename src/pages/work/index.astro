@@ -2,6 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getAllWork } from '../../lib/content';
 
+export const prerender = true;
+
 const work = await getAllWork(import.meta.env.DEV);
 ---
 

@@ -8,7 +8,7 @@ form, no database, no React runtime in v1.
 
 ## Stack
 
-Astro 7 (static, no adapter) · TypeScript, strict · TailwindCSS v4 · Bun for install/dev ·
+Astro 7 (with `@astrojs/node` standalone adapter) · TypeScript, strict · TailwindCSS v4 · npm for install/dev ·
 one Node serverless function (`api/contact.ts`) via Resend · GoatCounter analytics · deployed
 on Vercel.
 
@@ -18,9 +18,9 @@ build plan: `docs/plans/`.
 ## Getting started
 
 ```bash
-bun install
+npm install
 cp .env.example .env   # fill in RESEND_API_KEY, CONTACT_TO
-bun run dev
+npm run dev
 ```
 
 Testing the contact function locally needs the Vercel CLI (`vercel link` once, then

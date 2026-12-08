@@ -82,8 +82,8 @@ Full step‑by‑step in ADR‑0004.
 
 ## 6. Deployment view
 
-GitHub → Vercel. Push → production. PR → preview. Bun installs and builds (`bun.lock`
-committed); the function runs on Node 24.x. No `vercel.json` adapter needed for static output; a
+GitHub → Vercel / Node. Push → production. PR → preview. npm installs and builds (`package-lock.json`
+committed); the server and function run on Node 22+. A
 `vercel.json` is present for security headers.
 
 ## 7. Cross‑cutting concepts

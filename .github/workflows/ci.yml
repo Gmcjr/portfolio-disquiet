@@ -24,45 +24,42 @@ jobs:
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version-file: .nvmrc
-
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
-        with:
-          bun-version: 1.3.14
+          node-version: '22'
+          cache: 'npm'
 
       - name: Install
-        run: bun install --frozen-lockfile
+        run: npm ci
 
       - name: Generate Astro types
         # Lint and typecheck need the astro:content types in .astro/.
-        run: bunx astro sync
+        run: npx astro sync
 
       - name: Lint
-        run: bun run lint
+        run: npm run lint
 
       - name: Format
-        run: bun run format:check
+        run: npm run format:check
 
       - name: Typecheck
-        run: bun run typecheck
+        run: npm run typecheck
 
       - name: Module boundaries
-        run: bun run depcruise
+        run: npm run depcruise
 
       - name: Unit tests
-        run: bun run test
+        run: npm run test
 
       - name: Build
-        run: bun run build
+        run: npm run build
 
       - name: Secret scan
         # Resend API keys start with re_. Fails on any key-like string in
         # tracked files or in the built site. The pre-commit hook runs the same
         # script on staged files.
-        run: bun run scan:secrets
+        run: npm run scan:secrets
 
       - name: Size budgets and inline scripts
-        run: bun run check:size
+        run: npm run check:size
 
       - name: Lighthouse (performance and accessibility)
-        run: bunx lhci autorun
+        run: npx lhci autorun

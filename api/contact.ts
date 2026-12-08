@@ -1,6 +1,6 @@
 import { Resend } from 'resend';
 import { contactSchema, type ContactInput } from '../src/lib/contact-schema.js';
-import { env } from './_env.js';
+import { getEnv } from './_env.js';
 
 const BODY_SIZE_LIMIT = 16384;
 const TIMING_FLOOR_MS = 1000;
@@ -263,6 +263,10 @@ export async function handleContact(
 }
 
 async function sendEmail(input: ContactInput): Promise<SendEmailResult> {
+  const env = getEnv();
+  if (!env) {
+    return { ok: false, kind: 'config', message: 'missing_env' };
+  }
   try {
     const resend = new Resend(env.RESEND_API_KEY);
     const { data, error } = await resend.emails.send({
@@ -302,12 +306,13 @@ function log(event: string, fields: Record<string, unknown>): void {
 
 export default {
   fetch(request: Request): Promise<Response> {
+    const env = getEnv();
     return handleContact(request, {
       sendEmail,
       now: () => Date.now(),
       timeoutMs: 10_000,
       env: {
-        SITE_URL: env.SITE_URL,
+        SITE_URL: env?.SITE_URL ?? new URL(request.url).origin,
         VERCEL_ENV: process.env.VERCEL_ENV,
         VERCEL_URL: process.env.VERCEL_URL,
       },

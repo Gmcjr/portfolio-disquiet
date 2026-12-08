@@ -4,7 +4,6 @@ dist/
 .vercel/
 .env*
 !.env.example
-bun.lockb
 *.log
 .DS_Store
 .lighthouseci/
